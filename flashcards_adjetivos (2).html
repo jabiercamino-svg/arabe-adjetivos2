@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcards Árabe – Adjetivos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: #0d1f2d;
+      color: #e8ede0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 20px 48px;
+    }
+
+    h1 {
+      font-family: 'Arial Unicode MS', 'Arial', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #7ec8a4;
+      letter-spacing: 1px;
+      text-align: center;
+      margin-bottom: 4px;
+      direction: rtl;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      font-weight: 300;
+      color: #506070;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+      max-width: 720px;
+    }
+
+    .tab {
+      font-family: 'Lato', sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1px solid #1e3545;
+      background: transparent;
+      color: #506070;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab:hover { border-color: #7ec8a4; color: #7ec8a4; }
+
+    .tab.active {
+      background: #7ec8a4;
+      color: #0d1f2d;
+      border-color: #7ec8a4;
+      font-weight: 700;
+    }
+
+    .search-wrap {
+      width: 100%;
+      max-width: 480px;
+      margin-bottom: 24px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 30px;
+      border: 1px solid #1e3545;
+      background: #08131c;
+      color: #e8ede0;
+      font-size: 15px;
+      font-family: 'Lato', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-wrap input::placeholder { color: #2a4055; }
+    .search-wrap input:focus { border-color: #7ec8a4; }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Lato', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 10px 28px;
+      border-radius: 30px;
+      border: 1px solid #1e3545;
+      background: transparent;
+      color: #e8ede0;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: #0f2e3e;
+      border-color: #7ec8a4;
+      color: #7ec8a4;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn.active {
+      background: #7ec8a4;
+      color: #0d1f2d;
+      border-color: #7ec8a4;
+    }
+
+    .card-wrap {
+      width: 100%;
+      max-width: 620px;
+      height: 360px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(.4,0,.2,1);
+    }
+
+    .card-inner.flipped { transform: rotateY(180deg); }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 36px;
+      text-align: center;
+    }
+
+    .face.front {
+      background: #08131c;
+      border: 1px solid #1e3545;
+    }
+
+    .face.back {
+      background: #0f2e3e;
+      border: 1px solid #7ec8a4;
+      transform: rotateY(180deg);
+    }
+
+    .arabic-large {
+      font-family: 'Arial Unicode MS', 'Arial', sans-serif;
+      font-size: 66px;
+      direction: rtl;
+      color: #7ec8a4;
+      line-height: 1.3;
+    }
+
+    .category-label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #3a6050;
+      padding: 4px 14px;
+      border: 1px solid #1e4035;
+      border-radius: 20px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #2a4055;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .pronunciation {
+      font-size: 22px;
+      font-style: italic;
+      color: #6aaabb;
+      font-weight: 300;
+    }
+
+    .meaning {
+      font-size: 28px;
+      font-weight: 700;
+      color: #e8ede0;
+    }
+
+    .arabic-back {
+      font-family: 'Arial Unicode MS', 'Arial', sans-serif;
+      font-size: 48px;
+      direction: rtl;
+      color: #7ec8a4;
+      line-height: 1.3;
+    }
+
+    .help {
+      margin-top: 20px;
+      font-size: 11px;
+      color: #1e3545;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .no-results { font-size: 16px; color: #2a4055; }
+
+    @media (max-width: 500px) {
+      .arabic-large { font-size: 48px; }
+      .arabic-back { font-size: 36px; }
+      .card-wrap { height: 300px; }
+      h1 { font-size: 32px; }
+      .meaning { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>الصفات</h1>
+  <div class="subtitle">Flashcards · Adjetivos árabes</div>
+
+  <div class="category-tabs" id="tabs"></div>
+
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="Buscar: grande, nuevo, feliz..." oninput="filterCards()">
+  </div>
+
+  <div class="controls">
+    <button class="btn" onclick="prevCard()">⬅ Anterior</button>
+    <button class="btn" onclick="flipCard()">🔄 Girar</button>
+    <button class="btn" onclick="nextCard()">Siguiente ➡</button>
+    <button class="btn" id="randomBtn" onclick="toggleRandom()">🔀 Aleatorio: NO</button>
+    <button class="btn" onclick="shuffleCards()">⇄ Mezclar</button>
+  </div>
+
+  <div class="card-wrap" onclick="flipCard()">
+    <div class="card-inner" id="card-inner">
+      <div class="face front" id="front"></div>
+      <div class="face back" id="back"></div>
+    </div>
+  </div>
+
+  <div class="help">espacio = girar · ← → = navegar</div>
+
+  <script>
+    const adjectives = [
+      // Tamaño
+      { arabic: 'كَبِير',       roman: 'kabīr',         meaning: 'grande',                category: 'Tamaño' },
+      { arabic: 'صَغِير',       roman: 'ṣaghīr',        meaning: 'pequeño',               category: 'Tamaño' },
+      { arabic: 'طَوِيل',       roman: 'ṭawīl',         meaning: 'alto / largo',           category: 'Tamaño' },
+      { arabic: 'قَصِير',       roman: 'qaṣīr',         meaning: 'bajo / corto',           category: 'Tamaño' },
+      { arabic: 'عَرِيض',       roman: 'ʿarīḍ',         meaning: 'ancho',                 category: 'Tamaño' },
+      { arabic: 'ضَيِّق',       roman: 'ḍayyiq',        meaning: 'estrecho / angosto',     category: 'Tamaño' },
+      { arabic: 'ثَقِيل',       roman: 'thaqīl',        meaning: 'pesado',                category: 'Tamaño' },
+      { arabic: 'خَفِيف',       roman: 'khafīf',        meaning: 'ligero',                category: 'Tamaño' },
+      { arabic: 'ضَخْم',        roman: 'ḍakhm',         meaning: 'enorme / corpulento',   category: 'Tamaño' },
+      { arabic: 'ضَئِيل',       roman: 'ḍaʾīl',         meaning: 'diminuto / ínfimo',     category: 'Tamaño' },
+
+      // Tiempo / estado
+      { arabic: 'قَدِيم',       roman: 'qadīm',         meaning: 'antiguo / viejo',       category: 'Tiempo' },
+      { arabic: 'جَدِيد',       roman: 'jadīd',         meaning: 'nuevo',                 category: 'Tiempo' },
+      { arabic: 'مُبَكِّر',     roman: 'mubakkir',      meaning: 'temprano',              category: 'Tiempo' },
+      { arabic: 'مُتَأَخِّر',   roman: 'mutaʾakhkhir',  meaning: 'tarde / tardío',        category: 'Tiempo' },
+      { arabic: 'سَرِيع',       roman: 'sarīʿ',         meaning: 'rápido',                category: 'Tiempo' },
+      { arabic: 'بَطِيء',       roman: 'baṭīʾ',         meaning: 'lento',                 category: 'Tiempo' },
+      { arabic: 'مُؤَقَّت',     roman: 'muʾaqqat',      meaning: 'temporal / provisional', category: 'Tiempo' },
+      { arabic: 'دَائِم',       roman: 'dāʾim',         meaning: 'permanente / eterno',   category: 'Tiempo' },
+
+      // Calidad / valoración
+      { arabic: 'جَيِّد',       roman: 'jayyid',        meaning: 'bueno',                 category: 'Calidad' },
+      { arabic: 'سَيِّئ',       roman: 'sayyiʾ',        meaning: 'malo',                  category: 'Calidad' },
+      { arabic: 'مُمْتَاز',     roman: 'mumtāz',        meaning: 'excelente',             category: 'Calidad' },
+      { arabic: 'رَدِيء',       roman: 'radīʾ',         meaning: 'pésimo / de mala calidad', category: 'Calidad' },
+      { arabic: 'صَحِيح',       roman: 'ṣaḥīḥ',        meaning: 'correcto / verdadero',  category: 'Calidad' },
+      { arabic: 'خَطَأ',        roman: 'khaṭaʾ',        meaning: 'incorrecto / erróneo',  category: 'Calidad' },
+      { arabic: 'مُهِمّ',       roman: 'muhimm',        meaning: 'importante',            category: 'Calidad' },
+      { arabic: 'ضَرُورِي',     roman: 'ḍarūrī',        meaning: 'necesario',             category: 'Calidad' },
+      { arabic: 'مُفِيد',       roman: 'mufīd',         meaning: 'útil',                  category: 'Calidad' },
+      { arabic: 'عَادِي',       roman: 'ʿādī',          meaning: 'normal / corriente',    category: 'Calidad' },
+      { arabic: 'خَاصّ',        roman: 'khāṣṣ',         meaning: 'especial / privado',    category: 'Calidad' },
+
+      // Dificultad
+      { arabic: 'سَهْل',        roman: 'sahl',          meaning: 'fácil',                 category: 'Dificultad' },
+      { arabic: 'صَعْب',        roman: 'ṣaʿb',          meaning: 'difícil',               category: 'Dificultad' },
+      { arabic: 'بَسِيط',       roman: 'basīṭ',         meaning: 'sencillo / simple',     category: 'Dificultad' },
+      { arabic: 'مُعَقَّد',     roman: 'muʿaqqad',      meaning: 'complicado / complejo', category: 'Dificultad' },
+      { arabic: 'مُمْكِن',      roman: 'mumkin',        meaning: 'posible',               category: 'Dificultad' },
+      { arabic: 'مُسْتَحِيل',   roman: 'mustaḥīl',      meaning: 'imposible',             category: 'Dificultad' },
+
+      // Temperatura / sensación física
+      { arabic: 'حَارّ',        roman: 'ḥārr',          meaning: 'caliente',              category: 'Temperatura' },
+      { arabic: 'بَارِد',       roman: 'bārid',         meaning: 'frío',                  category: 'Temperatura' },
+      { arabic: 'دَافِئ',       roman: 'dāfiʾ',         meaning: 'tibio / cálido',        category: 'Temperatura' },
+      { arabic: 'جَافّ',        roman: 'jāff',          meaning: 'seco',                  category: 'Temperatura' },
+      { arabic: 'رَطِب',        roman: 'raṭib',         meaning: 'húmedo',                category: 'Temperatura' },
+      { arabic: 'نَاعِم',       roman: 'nāʿim',         meaning: 'suave / blando',        category: 'Temperatura' },
+      { arabic: 'صَلْب',        roman: 'ṣalb',          meaning: 'duro / sólido',         category: 'Temperatura' },
+
+      // Estado de ánimo / salud
+      { arabic: 'تَعْبَان',     roman: 'taʿbān',        meaning: 'cansado',               category: 'Estado' },
+      { arabic: 'مَرِيض',       roman: 'marīḍ',         meaning: 'enfermo',               category: 'Estado' },
+      { arabic: 'بِخَيْر',      roman: 'bikhair',       meaning: 'bien',                  category: 'Estado' },
+      { arabic: 'فَرْحَان',     roman: 'farḥān',        meaning: 'contento / feliz',      category: 'Estado' },
+      { arabic: 'حَزِين',       roman: 'ḥazīn',         meaning: 'triste',                category: 'Estado' },
+      { arabic: 'غَاضِب',       roman: 'ghāḍib',        meaning: 'enfadado / enojado',    category: 'Estado' },
+      { arabic: 'خَائِف',       roman: 'khāʾif',        meaning: 'asustado / temeroso',   category: 'Estado' },
+      { arabic: 'قَلِق',        roman: 'qaliq',         meaning: 'preocupado / ansioso',  category: 'Estado' },
+      { arabic: 'مُتَفَاجِئ',   roman: 'mutafājiʾ',     meaning: 'sorprendido',           category: 'Estado' },
+      { arabic: 'جَائِع',       roman: 'jāʾiʿ',         meaning: 'hambriento',            category: 'Estado' },
+      { arabic: 'عَطْشَان',     roman: 'ʿaṭshān',       meaning: 'sediento',              category: 'Estado' },
+      { arabic: 'نَاعِس',       roman: 'nāʿis',         meaning: 'somnoliento',           category: 'Estado' },
+      { arabic: 'نَشِيط',       roman: 'nashīṭ',        meaning: 'activo / enérgico',     category: 'Estado' },
+      { arabic: 'كَسْلَان',     roman: 'kaslān',        meaning: 'perezoso',              category: 'Estado' },
+
+      // Apariencia física
+      { arabic: 'جَمِيل',       roman: 'jamīl',         meaning: 'guapo / hermoso',       category: 'Apariencia' },
+      { arabic: 'قَبِيح',       roman: 'qabīḥ',         meaning: 'feo',                   category: 'Apariencia' },
+      { arabic: 'نَظِيف',       roman: 'naẓīf',         meaning: 'limpio',                category: 'Apariencia' },
+      { arabic: 'وَسِخ',        roman: 'wasikh',        meaning: 'sucio',                 category: 'Apariencia' },
+      { arabic: 'شَابّ',        roman: 'shābb',         meaning: 'joven',                 category: 'Apariencia' },
+      { arabic: 'عَجُوز',       roman: 'ʿajūz',         meaning: 'viejo / anciano',       category: 'Apariencia' },
+      { arabic: 'سَمِين',       roman: 'samīn',         meaning: 'gordo',                 category: 'Apariencia' },
+      { arabic: 'نَحِيف',       roman: 'naḥīf',         meaning: 'delgado',               category: 'Apariencia' },
+
+      // Personalidad / carácter
+      { arabic: 'لَطِيف',       roman: 'laṭīf',         meaning: 'amable / simpático',    category: 'Carácter' },
+      { arabic: 'كَرِيم',       roman: 'karīm',         meaning: 'generoso',              category: 'Carácter' },
+      { arabic: 'بَخِيل',       roman: 'bakhīl',        meaning: 'avaro / tacaño',        category: 'Carácter' },
+      { arabic: 'شُجَاع',       roman: 'shujāʿ',        meaning: 'valiente',              category: 'Carácter' },
+      { arabic: 'جَبَان',       roman: 'jabān',         meaning: 'cobarde',               category: 'Carácter' },
+      { arabic: 'ذَكِيّ',       roman: 'dhakiyy',       meaning: 'inteligente',           category: 'Carácter' },
+      { arabic: 'غَبِيّ',       roman: 'ghabiyy',       meaning: 'tonto / estúpido',      category: 'Carácter' },
+      { arabic: 'صَادِق',       roman: 'ṣādiq',         meaning: 'honesto / sincero',     category: 'Carácter' },
+      { arabic: 'كَاذِب',       roman: 'kādhib',        meaning: 'mentiroso',             category: 'Carácter' },
+      { arabic: 'مَشْغُول',     roman: 'mashghūl',      meaning: 'ocupado',               category: 'Carácter' },
+      { arabic: 'فَضُولِيّ',    roman: 'fuḍūliyy',      meaning: 'curioso',               category: 'Carácter' },
+      { arabic: 'صَبُور',       roman: 'ṣabūr',         meaning: 'paciente',              category: 'Carácter' },
+      { arabic: 'عَصَبِيّ',     roman: 'ʿaṣabiyy',      meaning: 'nervioso / irritable',  category: 'Carácter' },
+      { arabic: 'مُؤَدَّب',     roman: 'muʾaddab',      meaning: 'educado / cortés',      category: 'Carácter' },
+      { arabic: 'وَقِح',        roman: 'waqiḥ',         meaning: 'grosero / maleducado',  category: 'Carácter' },
+
+      // Colores (bonus)
+      { arabic: 'أَحْمَر',      roman: 'aḥmar',         meaning: 'rojo',                  category: 'Colores' },
+      { arabic: 'أَزْرَق',      roman: 'azraq',         meaning: 'azul',                  category: 'Colores' },
+      { arabic: 'أَخْضَر',      roman: 'akhḍar',        meaning: 'verde',                 category: 'Colores' },
+      { arabic: 'أَصْفَر',      roman: 'aṣfar',         meaning: 'amarillo',              category: 'Colores' },
+      { arabic: 'أَبْيَض',      roman: 'abyaḍ',         meaning: 'blanco',                category: 'Colores' },
+      { arabic: 'أَسْوَد',      roman: 'aswad',         meaning: 'negro',                 category: 'Colores' },
+      { arabic: 'بُنِّيّ',      roman: 'bunniyy',       meaning: 'marrón',                category: 'Colores' },
+      { arabic: 'رَمَادِيّ',    roman: 'ramādiyy',      meaning: 'gris',                  category: 'Colores' },
+      { arabic: 'وَرْدِيّ',     roman: 'wardiyy',       meaning: 'rosa',                  category: 'Colores' },
+      { arabic: 'بُرْتُقَالِيّ',roman: 'burtuqāliyy',   meaning: 'naranja',               category: 'Colores' },
+    ];
+
+    const categories = ['Todas', ...new Set(adjectives.map(a => a.category))];
+    let activeCategory = 'Todas';
+
+    // Build tabs
+    const tabsEl = document.getElementById('tabs');
+    categories.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.className = 'tab' + (cat === 'Todas' ? ' active' : '');
+      btn.textContent = cat;
+      btn.onclick = () => selectCategory(cat);
+      tabsEl.appendChild(btn);
+    });
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.tab').forEach(t => {
+        t.classList.toggle('active', t.textContent === cat);
+      });
+      document.getElementById('search').value = '';
+      applyFilter();
+    }
+
+    let filteredCards = [];
+    let current = 0;
+    let randomMode = false;
+
+    function applyFilter() {
+      const query = document.getElementById('search').value.toLowerCase();
+      filteredCards = adjectives.filter(a => {
+        const matchCat = activeCategory === 'Todas' || a.category === activeCategory;
+        const matchSearch = !query ||
+          a.meaning.toLowerCase().includes(query) ||
+          a.arabic.includes(query) ||
+          a.roman.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+      current = 0;
+      renderCard();
+    }
+
+    function filterCards() { applyFilter(); }
+
+    function renderCard() {
+      const frontEl = document.getElementById('front');
+      const backEl  = document.getElementById('back');
+      document.getElementById('card-inner').classList.remove('flipped');
+
+      const total = filteredCards.length;
+
+      if (!total) {
+        frontEl.innerHTML = '<div class="no-results">Sin resultados</div>';
+        backEl.innerHTML = '';
+        return;
+      }
+
+      const c = filteredCards[current];
+
+      frontEl.innerHTML = `
+        <div class="category-label">${c.category}</div>
+        <div class="arabic-large">${c.arabic}</div>
+        <div class="hint">toca para ver la respuesta</div>
+      `;
+
+      backEl.innerHTML = `
+        <div class="arabic-back">${c.arabic}</div>
+        <div class="pronunciation">${c.roman}</div>
+        <div class="meaning">${c.meaning}</div>
+      `;
+    }
+
+    function flipCard() {
+      document.getElementById('card-inner').classList.toggle('flipped');
+    }
+
+    function nextCard() {
+      if (!filteredCards.length) return;
+      current = randomMode
+        ? Math.floor(Math.random() * filteredCards.length)
+        : (current + 1) % filteredCards.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      if (!filteredCards.length) return;
+      current = randomMode
+        ? Math.floor(Math.random() * filteredCards.length)
+        : (current - 1 + filteredCards.length) % filteredCards.length;
+      renderCard();
+    }
+
+    function shuffleCards() {
+      for (let i = filteredCards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredCards[i], filteredCards[j]] = [filteredCards[j], filteredCards[i]];
+      }
+      current = 0;
+      renderCard();
+    }
+
+    function toggleRandom() {
+      randomMode = !randomMode;
+      const btn = document.getElementById('randomBtn');
+      btn.textContent = `🔀 Aleatorio: ${randomMode ? 'SÍ' : 'NO'}`;
+      btn.classList.toggle('active', randomMode);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+      if (e.key === 'ArrowRight') nextCard();
+      if (e.key === 'ArrowLeft') prevCard();
+    });
+
+    applyFilter();
+  </script>
+
+</body>
+</html>
